@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evaluación de Matemáticas - Ecuaciones</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #eef2f5;
+      color: #333;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+    h1 {
+      color: #2c3e50;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .card {
+      background-color: #f8fafc;
+      border-left: 5px solid #3498db;
+      padding: 18px;
+      margin-bottom: 20px;
+      border-radius: 6px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .card-group {
+      border-left-color: #e67e22;
+      background-color: #fff9f5;
+    }
+    label {
+      display: block;
+      margin-top: 12px;
+      font-weight: 600;
+      font-size: 0.95em;
+      color: #444;
+    }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 5px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      box-sizing: border-box;
+      font-size: 1em;
+    }
+    input:focus {
+      border-color: #3498db;
+      outline: none;
+    }
+    .btn {
+      background-color: #27ae60;
+      color: white;
+      border: none;
+      padding: 14px 20px;
+      font-size: 1.1em;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      font-weight: bold;
+      margin-top: 15px;
+      transition: background 0.2s;
+    }
+    .btn:hover {
+      background-color: #219150;
+    }
+    .btn-admin {
+      background-color: #8e44ad;
+      margin-top: 10px;
+    }
+    .btn-admin:hover {
+      background-color: #732d91;
+    }
+    #mensaje-exito {
+      display: none;
+      text-align: center;
+      padding: 20px;
+      background-color: #d4edda;
+      color: #155724;
+      border-radius: 8px;
+      margin-top: 20px;
+      font-size: 1.2em;
+    }
+    /* Panel de Profesor */
+    #panel-profesor {
+      display: none;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 3px dashed #cbd5e1;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      font-size: 0.9em;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background-color: #2c3e50;
+      color: white;
+    }
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+    .badge {
+      background-color: #e2e8f0;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.85em;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Evaluación de Matemáticas: Planteo de Ecuaciones</h1>
+
+  <form id="evalForm">
+    <!-- Registro de Grupo -->
+    <div class="card card-group">
+      <label style="font-size: 1.1em; color: #d35400;">Integrantes del Grupo:</label>
+      <p style="margin: 4px 0 10px 0; font-size: 0.88em; color: #666;">Escriban los nombres y apellidos de todos los integrantes del grupo separados por coma.</p>
+      <input type="text" id="integrantes" required placeholder="Ej: Juan Pérez, María González, Carlos Soto" />
+    </div>
+
+    <!-- Ejercicio A -->
+    <div class="card">
+      <p><strong>a.</strong> La producción de un evento musical tiene un costo total de $1 800 000. Si cada entrada se vende a $12 000, ¿cuántas entradas hay que vender para obtener una ganancia neta de $900 000?</p>
+      <label>Ecuación planteada:</label>
+      <input type="text" id="ec_a" required placeholder="Escribe la ecuación aquí...">
+      <label>Respuesta final (número de entradas):</label>
+      <input type="text" id="res_a" required placeholder="Escribe el resultado aquí...">
+    </div>
+
+    <!-- Ejercicio B -->
+    <div class="card">
+      <p><strong>b.</strong> Sofía compró 2/5 kg de pan y 3/4 kg de queso, gastando un total de $6 840. Si el precio de 1 kg de pan es de $1 350, ¿cuál es el precio de 1 kg de queso?</p>
+      <label>Ecuación planteada:</label>
+      <input type="text" id="ec_b" required placeholder="Escribe la ecuación aquí...">
+      <label>Respuesta final (precio del kg de queso):</label>
+      <input type="text" id="res_b" required placeholder="Escribe el resultado aquí...">
+    </div>
+
+    <!-- Ejercicio C -->
+    <div class="card">
+      <p><strong>c.</strong> Lucas tiene dos tercios de la edad de su hermano mayor. Si las edades de ambos suman 40 años, ¿qué edad tiene su hermano mayor?</p>
+      <label>Ecuación planteada:</label>
+      <input type="text" id="ec_c" required placeholder="Escribe la ecuación aquí...">
+      <label>Respuesta final (edad del hermano mayor):</label>
+      <input type="text" id="res_c" required placeholder="Escribe el resultado aquí...">
+    </div>
+
+    <!-- Ejercicio D -->
+    <div class="card">
+      <p><strong>d.</strong> El perímetro de un terreno rectangular es de 115,2 metros y se sabe que la medida del largo es el triple que la medida del ancho. ¿Cuáles son las dimensiones (ancho y largo) del terreno?</p>
+      <label>Ecuación planteada:</label>
+      <input type="text" id="ec_d" required placeholder="Escribe la ecuación aquí...">
+      <label>Respuesta final (dimensiones del terreno):</label>
+      <input type="text" id="res_d" required placeholder="Escribe el resultado aquí...">
+    </div>
+
+    <!-- Ejercicio E -->
+    <div class="card">
+      <p><strong>e.</strong> Una avenida está siendo pavimentada por etapas. En la primera etapa se pavimentó la mitad del total; en la segunda, la quinta parte; y en la tercera, la sexta parte. ¿Cuál es la longitud total de la avenida si aún faltan 200 metros por pavimentar?</p>
+      <label>Ecuación planteada:</label>
+      <input type="text" id="ec_e" required placeholder="Escribe la ecuación aquí...">
+      <label>Respuesta final (longitud total):</label>
+      <input type="text" id="res_e" required placeholder="Escribe el resultado aquí...">
+    </div>
+
+    <button type="submit" class="btn">Enviar Evaluación</button>
+  </form>
+
+  <div id="mensaje-exito">
+    ✔ <strong>¡Evaluación enviada con éxito!</strong> Respuestas registradas correctamente.
+  </div>
+
+  <!-- Botón de Acceso para el Profesor -->
+  <div style="margin-top: 30px; text-align: center;">
+    <button type="button" onclick="accesoProfesor()" class="btn btn-admin" style="width: auto; padding: 8px 16px; font-size: 0.85em;">Acceso Docente</button>
+  </div>
+
+  <!-- Panel de Visualización del Profesor -->
+  <div id="panel-profesor">
+    <h2>📋 Panel del Profesor - Resultados en Tiempo Real</h2>
+    <p>A continuación se muestran los envíos realizados en este dispositivo o sesión local.</p>
+    <button onclick="cargarRespuestas()" class="btn" style="width: auto; background-color: #2980b9; padding: 8px 15px; margin-bottom: 10px;">🔄 Actualizar Resultados</button>
+    <button onclick="borrarResultados()" class="btn" style="width: auto; background-color: #c0392b; padding: 8px 15px; margin-bottom: 10px;">🗑️ Borrar Todo</button>
+    
+    <div style="overflow-x: auto;">
+      <table id="tabla-resultados">
+        <thead>
+          <tr>
+            <th>Fecha/Hora</th>
+            <th>Integrantes</th>
+            <th>Ej. A</th>
+            <th>Ej. B</th>
+            <th>Ej. C</th>
+            <th>Ej. D</th>
+            <th>Ej. E</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-tabla">
+          <!-- Las respuestas cargan aquí -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Contraseña de acceso para el docente
+  const CLAVE_PROFESOR = "1234";
+
+  // Procesar envío de respuestas del estudiante
+  document.getElementById('evalForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const nuevaRespuesta = {
+      fecha: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      integrantes: document.getElementById('integrantes').value,
+      a: { ec: document.getElementById('ec_a').value, res: document.getElementById('res_a').value },
+      b: { ec: document.getElementById('ec_b').value, res: document.getElementById('res_b').value },
+      c: { ec: document.getElementById('ec_c').value, res: document.getElementById('res_c').value },
+      d: { ec: document.getElementById('ec_d').value, res: document.getElementById('res_d').value },
+      e: { ec: document.getElementById('ec_e').value, res: document.getElementById('res_e').value }
+    };
+
+    // Obtener historial existente en LocalStorage
+    let historial = JSON.parse(localStorage.getItem('respuestas_evaluacion')) || [];
+    historial.push(nuevaRespuesta);
+    localStorage.setItem('respuestas_evaluacion', JSON.stringify(historial));
+
+    // Ocultar formulario y mostrar confirmación
+    document.getElementById('evalForm').style.display = 'none';
+    document.getElementById('mensaje-exito').style.display = 'block';
+  });
+
+  // Función para autenticar al profesor
+  function accesoProfesor() {
+    const password = prompt("Ingresa la contraseña de docente:");
+    if (password === CLAVE_PROFESOR) {
+      document.getElementById('panel-profesor').style.display = 'block';
+      cargarRespuestas();
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    } else if (password !== null) {
+      alert("Contraseña incorrecta.");
+    }
+  }
+
+  // Cargar resultados guardados en la tabla
+  function cargarRespuestas() {
+    const historial = JSON.parse(localStorage.getItem('respuestas_evaluacion')) || [];
+    const cuerpo = document.getElementById('cuerpo-tabla');
+    cuerpo.innerHTML = '';
+
+    if (historial.length === 0) {
+      cuerpo.innerHTML = '<tr><td colspan="7" style="text-align:center;">Aún no se han registrado respuestas.</td></tr>';
+      return;
+    }
+
+    historial.forEach((item) => {
+      const fila = document.createElement('tr');
+      fila.innerHTML = `
+        <td><span class="badge">${item.fecha}</span></td>
+        <td><strong>${item.integrantes}</strong></td>
+        <td><b>Ec:</b> ${item.a.ec}<br><b>R:</b> ${item.a.res}</td>
+        <td><b>Ec:</b> ${item.b.ec}<br><b>R:</b> ${item.b.res}</td>
+        <td><b>Ec:</b> ${item.c.ec}<br><b>R:</b> ${item.c.res}</td>
+        <td><b>Ec:</b> ${item.d.ec}<br><b>R:</b> ${item.d.res}</td>
+        <td><b>Ec:</b> ${item.e.ec}<br><b>R:</b> ${item.e.res}</td>
+      `;
+      cuerpo.appendChild(fila);
+    });
+  }
+
+  // Borrar registros de la memoria del dispositivo
+  function borrarResultados() {
+    if (confirm("¿Estás seguro de que deseas eliminar todas las respuestas registradas?")) {
+      localStorage.removeItem('respuestas_evaluacion');
+      cargarRespuestas();
+    }
+  }
+</script>
+
+</body>
+</html>
